@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cecylia w Poniatówce – kawiarnia i bistro w Piasecznie</title>
+<meta name="description" content="Cecylia w Poniatówce to kawiarnia i bistro w zielonym dworku w parku w Piasecznie. Kawa, domowe ciasta, tosty i kanapki. Zobacz menu i godziny otwarcia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --forest:#22372b;
+  --olive:#56653a;
+  --mahogany:#5b2521;
+  --brass:#b4893a;
+  --hydrangea:#f2f5ee;
+  --leaf:#dfe7d6;
+  --ink:#1c2a21;
+  --display:'Marcellus','Trajan Pro',Georgia,serif;
+  --body:'Figtree',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);color:var(--ink);background:var(--hydrangea);line-height:1.6;font-size:1.0625rem}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--brass);outline-offset:3px}
+.wrap{width:min(1120px,100% - 2.5rem);margin-inline:auto}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.1}
+h2{font-size:clamp(2rem,4.5vw,3.2rem);color:var(--forest);letter-spacing:.01em}
+p{max-width:62ch}
+
+/* top bar */
+header{position:absolute;inset:0 0 auto;z-index:5;padding:1.2rem 0;color:var(--hydrangea)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.logo{font-family:var(--display);font-size:1.35rem;text-decoration:none;letter-spacing:.04em}
+nav{display:flex;gap:1.6rem;font-size:.95rem}
+nav a{text-decoration:none;padding:.3rem 0;border-bottom:1px solid transparent}
+nav a:hover{border-color:var(--brass)}
+
+/* hero: wallpaper + arched window */
+.hero{position:relative;background:var(--forest);color:var(--hydrangea);overflow:hidden;padding:8rem 0 5rem}
+.hero::before{content:"";position:absolute;inset:0;opacity:.5;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='160' viewBox='0 0 120 160'%3E%3Cg fill='none' stroke='%2356653a' stroke-width='1.4'%3E%3Cpath d='M60 10c14 18 14 38 0 56-14-18-14-38 0-56z'/%3E%3Cpath d='M60 66c-20 4-36-4-44-20 20-4 36 4 44 20zM60 66c20 4 36-4 44-20-20-4-36 4-44 20z'/%3E%3Cpath d='M60 66v40M60 106c-10 10-10 24 0 34 10-10 10-24 0-34z'/%3E%3C/g%3E%3C/svg%3E");
+  background-size:120px 160px}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 70% 50%,transparent 30%,var(--forest) 95%)}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;align-items:center}
+.hero h1{font-size:clamp(3.2rem,8vw,6.6rem);letter-spacing:.02em}
+.hero h1 small{display:block;font-size:.3em;letter-spacing:.02em;color:var(--brass);margin-top:1rem}
+.hero p{margin:1.8rem 0 2.2rem;font-size:1.2rem;color:#dbe4d3}
+.btns{display:flex;flex-wrap:wrap;gap:.8rem}
+.btn{display:inline-block;padding:.85rem 1.6rem;border:1px solid var(--brass);text-decoration:none;font-weight:500;border-radius:999px;transition:background .2s,color .2s}
+.btn.solid{background:var(--brass);color:var(--forest)}
+.btn:hover{background:var(--hydrangea);color:var(--forest);border-color:var(--hydrangea)}
+.arch{border-radius:999px 999px 0 0;overflow:hidden;border:6px solid var(--brass);box-shadow:0 0 0 10px var(--forest),0 0 0 11px var(--brass);aspect-ratio:3/4;max-width:430px;margin-inline:auto}
+.arch img{width:100%;height:100%;object-fit:cover;object-position:62% 50%}
+.status{display:inline-flex;align-items:center;gap:.6rem;margin-bottom:1.4rem;font-size:.95rem;color:#dbe4d3}
+.dot{width:.65rem;height:.65rem;border-radius:50%;background:#9aa58b}
+.status.open .dot{background:#8fd18c}
+
+/* sections */
+section{padding:5.5rem 0}
+.about .wrap{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.about p+p{margin-top:1rem}
+.about h2{margin-bottom:1.5rem}
+.about figure{position:relative}
+.about figure img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:.4rem}
+.about figcaption{position:absolute;left:-1.2rem;bottom:2rem;background:var(--mahogany);color:var(--hydrangea);padding:.8rem 1.2rem;font-family:var(--display);font-size:1.1rem;max-width:15rem}
+
+/* menu */
+.menu{background:var(--leaf)}
+.menu-head{display:flex;justify-content:space-between;align-items:end;gap:2rem;flex-wrap:wrap;margin-bottom:2.5rem}
+.menu-head p{color:#3d4d3f}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1px;background:var(--olive);border:1px solid var(--olive)}
+.col{background:var(--hydrangea);padding:2rem 1.6rem}
+.col h3{font-size:1.6rem;color:var(--mahogany);margin-bottom:1.2rem}
+.col ul{list-style:none;padding:0}
+.col li{display:flex;justify-content:space-between;gap:1rem;padding:.55rem 0;border-bottom:1px dotted #9aa58b}
+.col li:last-child{border:0}
+.col li span:last-child{color:var(--olive);font-weight:600;white-space:nowrap}
+.sketch{display:block;width:100%;height:auto;aspect-ratio:200/160;max-height:132px;margin-bottom:1rem;color:#3a3a34}
+.sketch.house{max-height:none;aspect-ratio:320/200;max-width:420px;margin:2.4rem 0 0;color:#e6d9d2;opacity:.8}
+.note{margin-top:1.4rem;font-size:.95rem;color:#3d4d3f}
+
+/* gallery */
+.gallery h2{margin-bottom:2.5rem}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:150px;gap:.8rem}
+.grid img{width:100%;height:100%;object-fit:cover;border-radius:.3rem}
+.g1{grid-column:span 2;grid-row:span 3}.g2{grid-column:span 2;grid-row:span 2}.g3{grid-column:span 2;grid-row:span 2}
+.g4{grid-column:span 2;grid-row:span 2}.g5{grid-column:span 2;grid-row:span 2}.g6{grid-column:span 2;grid-row:span 3}
+.g7{grid-column:span 2;grid-row:span 1}
+
+/* hours & place */
+.visit{background:var(--mahogany);color:var(--hydrangea)}
+.visit h2{color:var(--hydrangea);margin-bottom:2rem}
+.visit .wrap{display:grid;grid-template-columns:1fr 1fr;gap:4rem}
+.hours{width:100%;border-collapse:collapse;font-size:1.15rem}
+.hours td{padding:.9rem 0;border-bottom:1px solid rgba(242,245,238,.25)}
+.hours td:last-child{text-align:right;font-family:var(--display);font-size:1.3rem}
+.hours tr.today td{color:var(--brass);font-weight:600}
+.visit address{font-style:normal;margin-bottom:1.4rem}
+.visit address strong{font-family:var(--display);font-size:1.5rem;font-weight:400;display:block;margin-bottom:.3rem}
+.visit .btn{margin-top:.6rem}
+.visit .btn:hover{color:var(--mahogany)}
+
+footer{background:var(--forest);color:#cbd6c3;padding:2.5rem 0;font-size:.95rem}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+footer a{margin-left:1.2rem}
+
+@media (max-width:820px){
+  nav{display:none}
+  .hero{padding:6.5rem 0 3.5rem}
+  .hero .wrap,.about .wrap,.visit .wrap{grid-template-columns:1fr;gap:2.5rem}
+  .arch{max-width:320px}
+  section{padding:3.5rem 0}
+  .about figcaption{left:.8rem}
+  .grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:140px}
+  .grid [class^=g]{grid-column:span 1;grid-row:span 2}
+  .g1,.g6{grid-row:span 3!important}
+}
+@media (prefers-reduced-motion:no-preference){
+  .arch{animation:rise 1.1s cubic-bezier(.2,.7,.2,1) both}
+  @keyframes rise{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0)}}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="pencil" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="3"/>
+    </filter>
+    <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(38)">
+      <line x1="0" y1="0" x2="0" y2="5" stroke="currentColor" stroke-width=".8" opacity=".55"/>
+    </pattern>
+    <g id="d-cup" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <ellipse cx="100" cy="128" rx="70" ry="14"/><ellipse cx="100" cy="124" rx="44" ry="7"/>
+      <path d="M56 66H144C144 104 128 124 100 124C72 124 56 104 56 66Z"/>
+      <ellipse cx="100" cy="66" rx="44" ry="9"/><ellipse cx="100" cy="68" rx="36" ry="6"/>
+      <path d="M88 68Q100 63 112 68M94 70Q100 67 106 70"/>
+      <path d="M144 76C168 74 168 108 138 108M144 86C158 86 158 100 140 100"/>
+      <path d="M84 50C76 40 92 34 84 22M104 50C96 38 112 32 104 18M122 48C116 40 128 34 122 26"/>
+      <path d="M126 76C126 100 116 116 100 122C124 118 140 100 144 76Z" fill="url(#hatch)" stroke="none"/>
+    </g>
+    <g id="d-cake" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <ellipse cx="102" cy="140" rx="88" ry="14"/>
+      <path d="M28 72L128 54L174 76L76 100Z"/><path d="M28 72V112L76 140V100"/><path d="M76 100V140L174 114V76"/>
+      <path d="M76 112L174 88M76 126L174 101M28 86L76 114M28 100L76 127"/>
+      <path d="M70 78q8-10 18-4q8-10 18-2q8-8 16-2"/>
+      <circle cx="96" cy="68" r="5"/><circle cx="114" cy="64" r="4"/><circle cx="84" cy="80" r="4"/>
+      <path d="M76 100V140L174 114V76Z" fill="url(#hatch)" stroke="none"/>
+    </g>
+    <g id="d-burger" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M44 70C44 34 156 34 156 70Z"/><path d="M78 50l5 3M100 44l5 3M120 52l5 3M92 58l5 3"/>
+      <path d="M40 78q8-8 16 0t16 0t16 0t16 0t16 0t16 0t16 0"/>
+      <rect x="42" y="84" width="116" height="16" rx="8"/>
+      <path d="M46 102H154L142 118L128 104H46"/>
+      <path d="M44 120H156V126C156 142 44 142 44 126Z"/>
+      <path d="M130 44C150 48 156 60 156 70H134Z" fill="url(#hatch)" stroke="none"/>
+      <path d="M130 122H156V126C156 138 140 140 130 140Z" fill="url(#hatch)" stroke="none"/>
+    </g>
+    <g id="d-glass" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M66 40L74 138Q100 148 126 138L134 40Z"/><ellipse cx="100" cy="40" rx="34" ry="6"/>
+      <path d="M69 62Q100 70 131 62"/>
+      <rect x="80" y="76" width="18" height="18" transform="rotate(-12 89 85)"/><rect x="102" y="96" width="18" height="18" transform="rotate(10 111 105)"/>
+      <path d="M108 36L132 6L140 10L116 44"/>
+      <circle cx="140" cy="40" r="16"/><circle cx="140" cy="40" r="11"/><path d="M140 29V51M129 40H151M132 32L148 48"/>
+      <path d="M118 62L126 136Q122 138 118 138L112 70Z" fill="url(#hatch)" stroke="none"/>
+    </g>
+    <g id="d-house" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M8 182H312"/>
+      <path d="M60 112H260V182H60Z"/><path d="M44 112L90 76H250L276 112Z"/>
+      <path d="M120 112V42L160 8L200 42V112"/><path d="M112 46L160 4L208 46"/>
+      <path d="M130 100H190M134 100V112M146 100V112M158 100V112M170 100V112M182 100V112"/>
+      <path d="M144 182V148a16 16 0 0 1 32 0V182"/><path d="M160 132V182"/>
+      <rect x="150" y="56" width="20" height="26" rx="10"/>
+      <rect x="76" y="126" width="28" height="36"/><path d="M90 126V162M76 144H104"/>
+      <rect x="216" y="126" width="28" height="36"/><path d="M230 126V162M216 144H244"/>
+      <path d="M262 150H304M283 150V182M266 150Q283 132 300 150"/>
+      <path d="M22 182V96M30 182V110M14 108q-10-18 6-28q4-16 20-10q18-4 20 14q14 6 6 22q-8 10-22 6q-14 8-26-4"/>
+      <path d="M70 118H250" opacity=".5"/>
+      <path d="M200 112H260V182H200Z" fill="url(#hatch)" stroke="none" opacity=".6"/>
+    </g>
+  </defs>
+</svg>
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top">Cecylia w Poniatówce</a>
+    <nav aria-label="Główne">
+      <a href="#o-nas">O nas</a><a href="#menu">Menu</a><a href="#galeria">Galeria</a><a href="#odwiedz">Godziny i dojazd</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <div class="status" id="status"><span class="dot"></span><span id="statusText">Sprawdzam godziny…</span></div>
+      <h1>Cecylia<small>w Poniatówce, kawiarnia i bistro</small></h1>
+      <p>Kawa, domowe ciasta i ciepłe bistro w zielonym dworku w parku. Wejdź na filiżankę i zostań na dłużej.</p>
+      <div class="btns">
+        <a class="btn solid" href="#menu">Zobacz menu</a>
+        <a class="btn" href="#odwiedz">Jak do nas trafić</a>
+      </div>
+    </div>
+    <div class="arch"><img src="img/house.jpg" alt="Zielony dworek z drewnianym ganeczkiem i tarasem z parasolami w parku" width="1760" height="1000"></div>
+  </div>
+</div>
+
+<section class="about" id="o-nas">
+  <div class="wrap">
+    <div>
+      <h2>Filiżanka w dworku</h2>
+      <p>Cecylia mieści się w zabytkowym dworku w Poniatówce, wśród starych drzew parku w Piasecznie. W środku są zielone tapety, mahoniowe drzwi i secesyjny żyrandol. Na zewnątrz jest taras, na którym latem stoją parasole.</p>
+      <p>Przy ladzie czeka kawa z włoskiego ekspresu, matcha, świeże ciasta i bistro: tosty, kanapki i burgery. Idealne miejsce po spacerze po parku.</p>
+    </div>
+    <figure>
+      <img src="img/counter.jpg" alt="Lada z witryną pełną ciast, ekspres do kawy i zielone tapety" loading="lazy">
+      <figcaption>Ciasta w witrynie zmieniają się codziennie.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="menu" id="menu">
+  <div class="wrap">
+    <div class="menu-head">
+      <h2>Menu</h2>
+      <p>Ceny są orientacyjne i mogą się różnić. Aktualne podaje obsługa przy ladzie.</p>
+    </div>
+    <div class="cols" id="cols"></div>
+    <p class="note">Pytaj o ciasto dnia i napoje sezonowe.</p>
+  </div>
+</section>
+
+<section class="gallery" id="galeria">
+  <div class="wrap">
+    <h2>Z naszej witryny i parku</h2>
+    <div class="grid">
+      <img class="g1" src="img/matcha.jpg" alt="Matcha latte z kremową pianką na zielonej kanapie" loading="lazy">
+      <img class="g2" src="img/toast.jpg" alt="Dwie grzanki z serem i warzywami na białym talerzu" loading="lazy">
+      <img class="g3" src="img/cappuccino.jpg" alt="Cappuccino z latte art i kawałek ciasta z bezą" loading="lazy">
+      <img class="g4" src="img/display.jpg" alt="Witryna z burgerami i kanapkami" loading="lazy">
+      <img class="g5" src="img/machine.jpg" alt="Ekspres do kawy i filiżanki na barze" loading="lazy">
+      <img class="g6" src="img/drink.jpg" alt="Szklanka lemoniady z owocami" loading="lazy">
+      <img class="g7" src="img/park.jpg" alt="Alejka w parku prowadząca do dworku jesienią" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section class="visit" id="odwiedz">
+  <div class="wrap">
+    <div>
+      <h2>Godziny otwarcia</h2>
+      <table class="hours" id="hours"></table>
+      <p class="note" style="color:#e4cfc9">Godziny mogą się nieznacznie zmieniać. Aktualne ogłoszenia są na Facebooku.</p>
+    </div>
+    <div>
+      <h2>Gdzie jesteśmy</h2>
+      <address><strong>Park Poniatówka</strong>Piaseczno</address>
+      <p>Dworek stoi w głębi parku, przy alejce z widokiem na taras. Zostaw auto przy wejściu i przejdź kilka minut spacerem.</p>
+      <div class="btns" style="margin-top:1.6rem">
+        <a class="btn solid" href="https://www.google.com/maps/search/?api=1&query=Cecylia+w+Poniat%C3%B3wce+Kawiarnia+%26+Bistro+Piaseczno" target="_blank" rel="noopener">Otwórz w Mapach Google</a>
+        <a class="btn" href="https://www.instagram.com/cecyliaponiatowka" target="_blank" rel="noopener">Instagram</a>
+        <a class="btn" href="https://www.facebook.com/profile.php?id=61590997242131" target="_blank" rel="noopener">Facebook</a>
+      </div>
+      <svg class="sketch house" viewBox="0 0 320 200" role="img" aria-label="Szkic dworku z ganeczkiem i parasolem"><g filter="url(#pencil)"><use href="#d-house"/><use href="#d-house" transform="translate(1 .8)" opacity=".4"/></g></svg>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Cecylia w Poniatówce Kawiarnia &amp; Bistro</span>
+    <span><a href="https://www.instagram.com/cecyliaponiatowka" rel="noopener">@cecyliaponiatowka</a></span>
+  </div>
+</footer>
+
+<script>
+/* Ceny: wpisz kwotę w polu p, np. p:"14 zł". Puste pole = brak ceny na stronie. */
+const MENU=[
+ {t:"Kawa",d:"d-cup",i:[{n:"Espresso",p:"9 zł"},{n:"Americano",p:"11 zł"},{n:"Cappuccino",p:"14 zł"},{n:"Latte",p:"16 zł"},{n:"Matcha latte",p:"20 zł"}]},
+ {t:"Ciasta",d:"d-cake",i:[{n:"Napoleonka",p:"18 zł"},{n:"Tiramisu",p:"20 zł"},{n:"Sernik malinowy",p:"19 zł"},{n:"Eklerka",p:"14 zł"},{n:"Muffinka",p:"12 zł"},{n:"Tarta z bezą",p:"20 zł"}]},
+ {t:"Bistro",d:"d-burger",i:[{n:"Tost lub grzanka",p:"24 zł"},{n:"Kanapka",p:"26 zł"},{n:"Burger",p:"38 zł"}]},
+ {t:"Napoje",d:"d-glass",i:[{n:"Lemoniada",p:"16 zł"},{n:"Herbata",p:"12 zł"},{n:"Napój butelkowy",p:"9 zł"},{n:"Woda",p:"7 zł"}]}
+];
+const sk=id=>`<svg class="sketch" viewBox="0 0 200 160" aria-hidden="true"><g filter="url(#pencil)"><use href="#${id}"/><use href="#${id}" transform="translate(.9 .7) rotate(.4 100 80)" opacity=".45"/></g></svg>`;
+document.getElementById('cols').innerHTML=MENU.map(c=>`<div class="col">${sk(c.d)}<h3>${c.t}</h3><ul>${c.i.map(x=>`<li><span>${x.n}</span>${x.p?`<span>${x.p}</span>`:''}</li>`).join('')}</ul></div>`).join('');
+
+/* godziny: 0=niedziela */
+const H={1:[12,19],2:[12,19],3:[12,19],4:[12,19],5:[12,20],6:[11,21],0:[11,20]};
+const rows=[["Poniedziałek – czwartek",[1,2,3,4],"12.00 – 19.00"],["Piątek",[5],"12.00 – 20.00"],["Sobota",[6],"11.00 – 21.00"],["Niedziela",[0],"11.00 – 20.00"]];
+const now=new Date(),d=now.getDay(),h=now.getHours()+now.getMinutes()/60;
+document.getElementById('hours').innerHTML=rows.map(r=>`<tr class="${r[1].includes(d)?'today':''}"><td>${r[0]}</td><td>${r[2]}</td></tr>`).join('');
+const [o,c]=H[d],st=document.getElementById('status'),tx=document.getElementById('statusText');
+const f=n=>n+'.00';
+if(h>=o&&h<c){st.classList.add('open');tx.textContent='Otwarte dziś do '+f(c)}
+else if(h<o){tx.textContent='Zamknięte, otwieramy dziś o '+f(o)}
+else{tx.textContent='Zamknięte. Zapraszamy jutro'}
+</script>
+</body>
+</html>
